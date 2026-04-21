@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MultiPlayerGame.ConsoleUI/MultiPlayerGame.ConsoleUI.csproj" />
+  <Project Path="MultiPlayerGame.Logic/MultiPlayerGame.Logic.csproj" />
+  <Project Path="MultiPlayerGame.Tests/MultiPlayerGame.Tests.csproj" />
+  <Project Path="MultiPlayerGame.WebUI/MultiPlayerGame.WebUI.csproj" />
+</Solution>

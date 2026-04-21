@@ -1,0 +1,47 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+@if (playerName == string.Empty)
+{
+    <input @bind="playerName" placeholder="Enter your name" />
+}
+else
+{
+    <p>Welcome, @playerName!</p>
+    <button @onclick="() => AddScore(playerName)">Add Score</button>
+    <h2>Scores:</h2>
+    <ul>
+        @foreach (var score in scores)
+        {
+            <li>@score.Key: @score.Value</li>
+        }
+    </ul>
+}
+
+@code
+{
+    string playerName = string.Empty;
+    static Dictionary<string, int> scores = new Dictionary<string, int>();
+    static event Action<string> OnScoreAdded;
+
+    void AddScore(string playerName)
+    {
+        if (scores.ContainsKey(playerName))
+        {
+            scores[playerName]++;
+        }
+        else
+        {
+            scores[playerName] = 1;
+        }
+        OnScoreAdded?.Invoke(playerName);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        OnScoreAdded += (name) => InvokeAsync(StateHasChanged);
+    }
+}
